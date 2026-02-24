@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Questionnaire Mariage – [Votre Prénom] Photographe</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:        #1F1E1C;
+    --ink-mid:    #4A4843;
+    --ink-soft:   #8A8680;
+    --ink-pale:   #C4C0BA;
+    --copper:     #A0785A;
+    --copper-dim: #C9A98C;
+    --copper-pale:#F5EDE6;
+    --slate:      #5A6370;
+    --linen:      #F7F4EF;
+    --linen-2:    #F0EDE7;
+    --border:     #DDD9D3;
+    --white:      #FFFFFF;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--linen);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ── PROGRESS ── */
+  .progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    background: var(--copper);
+    transition: width 0.3s ease;
+    z-index: 100;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--ink);
+    padding: 80px 24px 72px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 20% 50%, rgba(160,120,90,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 80% 50%, rgba(90,99,112,0.12) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  /* Subtle texture overlay */
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='4' height='4' fill='none'/%3E%3Crect x='0' y='0' width='1' height='1' fill='rgba(255,255,255,0.015)'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+  }
+  .hero-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .hero-ornament-line {
+    width: 40px; height: 1px;
+    background: linear-gradient(to right, transparent, rgba(201,169,140,0.5));
+  }
+  .hero-ornament-line.right {
+    background: linear-gradient(to left, transparent, rgba(201,169,140,0.5));
+  }
+  .hero-ornament-diamond {
+    width: 5px; height: 5px;
+    background: var(--copper-dim);
+    transform: rotate(45deg);
+    opacity: 0.7;
+  }
+  .hero-label {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    letter-spacing: 0.28em;
+    font-size: 10px;
+    color: var(--copper-dim);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: clamp(36px, 7vw, 62px);
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--copper-dim);
+  }
+  .hero-sub {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    font-size: 14px;
+    color: rgba(255,255,255,0.45);
+    margin-top: 18px;
+    max-width: 460px;
+    margin-inline: auto;
+    line-height: 1.8;
+    letter-spacing: 0.01em;
+  }
+  .hero-rule {
+    width: 1px; height: 44px;
+    background: linear-gradient(to bottom, rgba(201,169,140,0.4), transparent);
+    margin: 36px auto 0;
+  }
+
+  /* ── FORM WRAP ── */
+  .form-wrap {
+    max-width: 660px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    margin-top: 60px;
+    animation: fadeUp 0.5s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-icon {
+    width: 40px; height: 40px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  }
+  .section-num {
+    font-family: 'Outfit', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    color: var(--copper);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 5px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--ink);
+    letter-spacing: 0.01em;
+    line-height: 1.1;
+  }
+
+  /* ── FIELD ── */
+  .field { margin-bottom: 24px; }
+  label {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-mid);
+    margin-bottom: 9px;
+  }
+  label .req { color: var(--copper); margin-left: 3px; }
+  label .hint {
+    display: block;
+    font-weight: 300;
+    font-size: 12px;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--ink-soft);
+    margin-top: 3px;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="date"],
+  input[type="number"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 13px 15px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--ink);
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    appearance: none;
+  }
+  input::placeholder, textarea::placeholder { color: var(--ink-pale); }
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    opacity: 0.4; cursor: pointer;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--copper);
+    box-shadow: 0 0 0 3px rgba(160,120,90,0.08);
+  }
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238A8680' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-color: var(--white);
+    padding-right: 40px;
+    cursor: pointer;
+  }
+  textarea { resize: vertical; min-height: 100px; line-height: 1.65; }
+
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 500px) { .field-row { grid-template-columns: 1fr; } }
+
+  /* ── OPTIONS ── */
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .options.inline { flex-direction: row; flex-wrap: wrap; gap: 8px; }
+
+  .opt {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    cursor: pointer;
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--white);
+    transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+    font-size: 13.5px;
+    font-weight: 300;
+    color: var(--ink-mid);
+    user-select: none;
+    letter-spacing: 0.01em;
+  }
+  .opt:hover {
+    border-color: var(--copper-dim);
+    background: var(--copper-pale);
+    color: var(--ink);
+  }
+  .opt input { display: none; }
+  .opt-box {
+    width: 17px; height: 17px;
+    border: 1.5px solid var(--border);
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .opt input[type="checkbox"] + .opt-box { border-radius: 3px; }
+  .opt.selected {
+    border-color: var(--copper);
+    background: var(--copper-pale);
+    color: var(--ink);
+    box-shadow: 0 1px 6px rgba(160,120,90,0.12);
+  }
+  .opt.selected .opt-box {
+    background: var(--copper);
+    border-color: var(--copper);
+  }
+  .opt.selected .opt-box::after {
+    content: '';
+    display: block;
+    width: 6px; height: 6px;
+    background: white;
+    border-radius: 50%;
+  }
+  .opt.selected input[type="checkbox"] + .opt-box::after {
+    content: '✓';
+    font-size: 10px;
+    border-radius: 0;
+    color: white;
+    font-weight: 600;
+  }
+
+  /* ── RANGE ── */
+  .range-wrap { display: flex; align-items: center; gap: 14px; }
+  input[type="range"] {
+    flex: 1; height: 3px; border: none; border-radius: 2px;
+    background: var(--border); accent-color: var(--copper);
+    padding: 0; cursor: pointer;
+  }
+  .range-val {
+    min-width: 52px; text-align: center;
+    font-size: 13px; font-weight: 500;
+    color: var(--copper);
+    background: var(--copper-pale);
+    border: 1px solid var(--copper-dim);
+    padding: 4px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── SEPARATOR ── */
+  .sep {
+    margin: 60px 0 0;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .sep::before, .sep::after {
+    content: '';
+    flex: 1; height: 1px;
+    background: var(--border);
+  }
+  .sep-ornament {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .sep-dot {
+    width: 4px; height: 4px;
+    background: var(--copper-dim);
+    border-radius: 50%;
+    opacity: 0.6;
+  }
+  .sep-dot.big {
+    width: 5px; height: 5px;
+    opacity: 0.8;
+  }
+
+  /* ── SUBMIT ── */
+  .submit-area {
+    margin-top: 60px;
+    text-align: center;
+    padding: 40px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+  .submit-note {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--ink-soft);
+    margin-bottom: 24px;
+    line-height: 1.8;
+  }
+  button[type="submit"] {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: white;
+    background: var(--copper);
+    border: none;
+    padding: 17px 52px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(160,120,90,0.22);
+  }
+  button[type="submit"]:hover {
+    background: #8A6549;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(160,120,90,0.32);
+  }
+
+  /* ── SUCCESS ── */
+  .success {
+    display: none;
+    text-align: center;
+    padding: 60px 24px;
+    animation: fadeUp 0.6s ease;
+    max-width: 660px;
+    margin: 0 auto;
+  }
+  .success-icon { font-size: 42px; margin-bottom: 20px; }
+  .success h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+  .success h2 em { font-style: italic; color: var(--copper); }
+  .success-rule {
+    width: 36px; height: 1px;
+    background: var(--copper-dim);
+    margin: 16px auto;
+  }
+  .success p {
+    font-weight: 300;
+    color: var(--ink-soft);
+    line-height: 1.85;
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progress"></div>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-ornament">
+      <div class="hero-ornament-line"></div>
+      <div class="hero-ornament-diamond"></div>
+      <div class="hero-ornament-line right"></div>
+    </div>
+    <p class="hero-label">Photographe de Mariage</p>
+    <h1>Parlons de votre <em>grand jour</em></h1>
+    <p class="hero-sub">Ce questionnaire me permet de comprendre votre projet et de vous proposer la couverture photo qui vous ressemble vraiment.</p>
+    <div class="hero-rule"></div>
+  </div>
+</div>
+
+<div class="form-wrap">
+  <form id="mainForm" novalidate>
+
+    <!-- ── 1. COORDONNÉES ── -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">✉️</div>
+        <div>
+          <span class="section-num">Section 01</span>
+          <h2 class="section-title">Vos coordonnées</h2>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>Prénom 1 <span class="req">*</span></label>
+          <input type="text" placeholder="Ex. Sophie" required>
+        </div>
+        <div class="field">
+          <label>Prénom 2 <span class="req">*</span></label>
+          <input type="text" placeholder="Ex. Thomas" required>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>Téléphone <span class="req">*</span></label>
+          <input type="tel" placeholder="06 00 00 00 00" required>
+        </div>
+        <div class="field">
+          <label>Email <span class="req">*</span></label>
+          <input type="email" placeholder="vous@exemple.fr" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Comment avez-vous entendu parler de moi ?</label>
+        <div class="options inline">
+          <label class="opt"><input type="radio" name="source"><span class="opt-box"></span>Bouche à oreille</label>
+          <label class="opt"><input type="radio" name="source"><span class="opt-box"></span>Instagram</label>
+          <label class="opt"><input type="radio" name="source"><span class="opt-box"></span>Google</label>
+          <label class="opt"><input type="radio" name="source"><span class="opt-box"></span>Pinterest</label>
+          <label class="opt"><input type="radio" name="source"><span class="opt-box"></span>Autre</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="sep"><div class="sep-ornament"><div class="sep-dot"></div><div class="sep-dot big"></div><div class="sep-dot"></div></div></div>
+
+    <!-- ── 2. VOTRE MARIAGE ── -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">📅</div>
+        <div>
+          <span class="section-num">Section 02</span>
+          <h2 class="section-title">Votre mariage</h2>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>Date du mariage <span class="req">*</span></label>
+          <input type="date" required>
+        </div>
+        <div class="field">
+          <label>Nombre d'invités <span class="req">*</span></label>
+          <input type="number" placeholder="Ex. 80" min="1" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Lieu de la cérémonie <span class="req">*</span>
+          <span class="hint">Ville, salle, domaine…</span>
+        </label>
+        <input type="text" placeholder="Ex. Château de Laréole, Toulouse" required>
+      </div>
+
+      <div class="field">
+        <label>Lieu de la réception / soirée
+          <span class="hint">Si différent de la cérémonie</span>
+        </label>
+        <input type="text" placeholder="Ex. Même lieu / Domaine des Roses, Montauban">
+      </div>
+
+      <div class="field">
+        <label>Type(s) de cérémonie</label>
+        <div class="options inline">
+          <label class="opt"><input type="checkbox" name="ceremonie"><span class="opt-box"></span>Civile (mairie)</label>
+          <label class="opt"><input type="checkbox" name="ceremonie"><span class="opt-box"></span>Religieuse</label>
+          <label class="opt"><input type="checkbox" name="ceremonie"><span class="opt-box"></span>Laïque / Symbolique</label>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>Heure de début
+            <span class="hint">Début des préparatifs</span>
+          </label>
+          <input type="text" placeholder="Ex. 10h00">
+        </div>
+        <div class="field">
+          <label>Heure de fin
+            <span class="hint">Vin d'honneur, minuit…</span>
+          </label>
+          <input type="text" placeholder="Ex. 20h00 / Minuit">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Durée de couverture estimée</label>
+        <div class="range-wrap">
+          <input type="range" id="duree" min="4" max="16" value="8" oninput="document.getElementById('dureeVal').textContent=this.value+'h'">
+          <span class="range-val" id="dureeVal">8h</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sep"><div class="sep-ornament"><div class="sep-dot"></div><div class="sep-dot big"></div><div class="sep-dot"></div></div></div>
+
+    <!-- ── 3. SOUHAITS PHOTO ── -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">📸</div>
+        <div>
+          <span class="section-num">Section 03</span>
+          <h2 class="section-title">Vos souhaits photo</h2>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Style de reportage souhaité <span class="req">*</span></label>
+        <div class="options">
+          <label class="opt"><input type="radio" name="style"><span class="opt-box"></span>Reportage discret — je capture les moments spontanément, sans vous diriger</label>
+          <label class="opt"><input type="radio" name="style"><span class="opt-box"></span>Posé & guidé — je vous oriente pour des portraits maîtrisés</label>
+          <label class="opt"><input type="radio" name="style"><span class="opt-box"></span>Mix des deux — de la spontanéité et quelques portraits guidés</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Avez-vous un moodboard / tableau Pinterest ?</label>
+        <div class="options inline">
+          <label class="opt"><input type="radio" name="pinterest"><span class="opt-box"></span>Oui, je vais le partager</label>
+          <label class="opt"><input type="radio" name="pinterest"><span class="opt-box"></span>Pas encore, mais j'ai des idées</label>
+          <label class="opt"><input type="radio" name="pinterest"><span class="opt-box"></span>Non, je fais confiance au photographe</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Lien Pinterest ou références
+          <span class="hint">Collez votre lien, ou décrivez votre univers (lumineux, sombre, argentique, moderne…)</span>
+        </label>
+        <textarea placeholder="https://pinterest.fr/… ou décrivez : ambiance dorée, photos lumineuses, style naturel…"></textarea>
+      </div>
+
+      <div class="field">
+        <label>Moments & détails indispensables
+          <span class="hint">Ce que vous ne voulez surtout pas rater !</span>
+        </label>
+        <textarea placeholder="Ex. La réaction du marié, les chaussures de la mariée, la décoration florale, la surprise des enfants…"></textarea>
+      </div>
+
+      <div class="field">
+        <label>Importance accordée à la séance de couple</label>
+        <div class="options">
+          <label class="opt"><input type="radio" name="couple"><span class="opt-box"></span>Très importante — on veut de beaux portraits</label>
+          <label class="opt"><input type="radio" name="couple"><span class="opt-box"></span>Modérée — quelques photos suffisent</label>
+          <label class="opt"><input type="radio" name="couple"><span class="opt-box"></span>Minimale — on préfère rester avec nos invités</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="sep"><div class="sep-ornament"><div class="sep-dot"></div><div class="sep-dot big"></div><div class="sep-dot"></div></div></div>
+
+    <!-- ── 4. SÉANCE ENGAGEMENT ── -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">💍</div>
+        <div>
+          <span class="section-num">Section 04</span>
+          <h2 class="section-title">Séance engagement</h2>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Êtes-vous intéressé(s) par une séance engagement avant le mariage ?
+          <span class="hint">Une session d'1h30 environ, en extérieur, pour apprendre à vous sentir à l'aise devant l'objectif.</span>
+        </label>
+        <div class="options">
+          <label class="opt"><input type="radio" name="engagement"><span class="opt-box"></span>Oui, absolument !</label>
+          <label class="opt"><input type="radio" name="engagement"><span class="opt-box"></span>Pourquoi pas, si elle est incluse dans l'offre</label>
+          <label class="opt"><input type="radio" name="engagement"><span class="opt-box"></span>Non, ce n'est pas une priorité</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Si oui, avez-vous une idée de lieu ?</label>
+        <input type="text" placeholder="Ex. En ville, dans les vignes, en forêt, à la campagne…">
+      </div>
+    </div>
+
+    <div class="sep"><div class="sep-ornament"><div class="sep-dot"></div><div class="sep-dot big"></div><div class="sep-dot"></div></div></div>
+
+    <!-- ── 5. ALBUM & LIVRAISON ── -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">📖</div>
+        <div>
+          <span class="section-num">Section 05</span>
+          <h2 class="section-title">Album & livraison</h2>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Souhaitez-vous un album photo imprimé ?</label>
+        <div class="options">
+          <label class="opt"><input type="radio" name="album"><span class="opt-box"></span>Oui, c'est indispensable pour nous</label>
+          <label class="opt"><input type="radio" name="album"><span class="opt-box"></span>Oui, si inclus dans l'offre</label>
+          <label class="opt"><input type="radio" name="album"><span class="opt-box"></span>Non, les fichiers numériques nous suffisent</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Délai de livraison souhaité</label>
+        <div class="options inline">
+          <label class="opt"><input type="radio" name="delai"><span class="opt-box"></span>4 semaines</label>
+          <label class="opt"><input type="radio" name="delai"><span class="opt-box"></span>6 semaines</label>
+          <label class="opt"><input type="radio" name="delai"><span class="opt-box"></span>Pas de préférence</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Format de livraison souhaité</label>
+        <div class="options inline">
+          <label class="opt"><input type="checkbox" name="format"><span class="opt-box"></span>Galerie en ligne</label>
+          <label class="opt"><input type="checkbox" name="format"><span class="opt-box"></span>Clé USB</label>
+          <label class="opt"><input type="checkbox" name="format"><span class="opt-box"></span>Peu importe</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="sep"><div class="sep-ornament"><div class="sep-dot"></div><div class="sep-dot big"></div><div class="sep-dot"></div></div></div>
+
+    <!-- ── 6. BUDGET ── -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">💶</div>
+        <div>
+          <span class="section-num">Section 06</span>
+          <h2 class="section-title">Budget & priorités</h2>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Quelle est votre enveloppe budget pour la photographie ?</label>
+        <div class="options">
+          <label class="opt"><input type="radio" name="budget"><span class="opt-box"></span>Moins de 700 €</label>
+          <label class="opt"><input type="radio" name="budget"><span class="opt-box"></span>700 € – 1 000 €</label>
+          <label class="opt"><input type="radio" name="budget"><span class="opt-box"></span>1 000 € – 1 500 €</label>
+          <label class="opt"><input type="radio" name="budget"><span class="opt-box"></span>Plus de 1 500 €</label>
+          <label class="opt"><input type="radio" name="budget"><span class="opt-box"></span>Je préfère ne pas le préciser</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Quelle est votre priorité absolue ?</label>
+        <div class="options">
+          <label class="opt"><input type="radio" name="priorite"><span class="opt-box"></span>Un maximum d'heures de couverture</label>
+          <label class="opt"><input type="radio" name="priorite"><span class="opt-box"></span>La qualité et le nombre de photos retouchées</label>
+          <label class="opt"><input type="radio" name="priorite"><span class="opt-box"></span>Avoir un bel album imprimé</label>
+          <label class="opt"><input type="radio" name="priorite"><span class="opt-box"></span>La séance engagement</label>
+          <label class="opt"><input type="radio" name="priorite"><span class="opt-box"></span>Le meilleur rapport qualité / prix</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="sep"><div class="sep-ornament"><div class="sep-dot"></div><div class="sep-dot big"></div><div class="sep-dot"></div></div></div>
+
+    <!-- ── 7. POUR FINIR ── -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">💬</div>
+        <div>
+          <span class="section-num">Section 07</span>
+          <h2 class="section-title">Pour finir…</h2>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Y a-t-il des contraintes particulières à connaître ?
+          <span class="hint">Restrictions photos à l'église, famille recomposée, personne handicapée, lieu difficile d'accès…</span>
+        </label>
+        <textarea placeholder="Partagez tout ce qui pourrait m'aider à bien préparer votre reportage…"></textarea>
+      </div>
+
+      <div class="field">
+        <label>Un mot sur votre histoire, votre ambiance de mariage…
+          <span class="hint">Bohème, élégant, champêtre, festif ? Racontez-moi !</span>
+        </label>
+        <textarea placeholder="Ex. Mariage champêtre en plein air, ambiance décontractée et joyeuse, famille nombreuse et festive…" style="min-height:130px"></textarea>
+      </div>
+
+      <div class="field">
+        <label>Avez-vous d'autres questions pour moi ?</label>
+        <textarea placeholder="N'hésitez pas, je lis tout avec attention…"></textarea>
+      </div>
+    </div>
+
+    <!-- ── SUBMIT ── -->
+    <div class="submit-area">
+      <p class="submit-note">En envoyant ce formulaire, vous acceptez d'être recontacté(e) dans les 48h avec une proposition personnalisée.</p>
+      <button type="submit">Envoyer ma demande →</button>
+    </div>
+
+  </form>
+
+  <!-- SUCCESS -->
+  <div class="success" id="successMsg">
+    <div class="success-icon">✨</div>
+    <h2>Merci pour votre <em>confiance</em></h2>
+    <div class="success-rule"></div>
+    <p>J'ai bien reçu votre questionnaire et je reviendrai vers vous<br>dans les 48h avec une proposition sur mesure.<br><br>À très vite !</p>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+// ── Progress bar ──
+window.addEventListener('scroll', () => {
+  const doc = document.documentElement;
+  const scrolled = doc.scrollTop || document.body.scrollTop;
+  const total = doc.scrollHeight - doc.clientHeight;
+  const p = total ? (scrolled / total) * 100 : 0;
+  document.getElementById('progress').style.width = p + '%';
+});
+
+// ── Options interactives ──
+document.querySelectorAll('.opt').forEach(opt => {
+  opt.addEventListener('click', () => {
+    const input = opt.querySelector('input');
+    if (input.type === 'radio') {
+      document.querySelectorAll(`input[name="${input.name}"]`).forEach(r => {
+        r.closest('.opt').classList.remove('selected');
+      });
+      opt.classList.add('selected');
+      input.checked = true;
+    } else {
+      input.checked = !input.checked;
+      opt.classList.toggle('selected', input.checked);
+    }
+  });
+});
+
+// ── Collecte des réponses du formulaire ──
+function collectFormData() {
+  const form = document.getElementById('mainForm');
+  const inputs = form.querySelectorAll('input[type="text"], input[type="email"], input[type="tel"], input[type="date"], input[type="number"], textarea');
+  const data = {};
+
+  // Champs texte / textarea
+  inputs.forEach((el, i) => {
+    const labelEl = el.closest('.field')?.querySelector('label');
+    let labelText = labelEl ? labelEl.childNodes[0].textContent.trim().replace(/\s+/g, ' ') : `Champ ${i+1}`;
+    labelText = labelText.replace(/[*]/g, '').trim();
+    data[labelText] = el.value || '—';
+  });
+
+  // Range
+  const duree = document.getElementById('duree');
+  const dureeVal = document.getElementById('dureeVal');
+  if (duree) data['Durée de couverture estimée'] = dureeVal.textContent;
+
+  return data;
+}
+
+function collectOptions() {
+  const groups = {};
+  document.querySelectorAll('.opt.selected').forEach(opt => {
+    const input = opt.querySelector('input');
+    const name = input?.name;
+    if (!name) return;
+    const text = opt.textContent.trim();
+    if (!groups[name]) groups[name] = [];
+    groups[name].push(text);
+  });
+  return groups;
+}
+
+// ── Labels lisibles par section ──
+const SECTION_MAP = {
+  '01': 'Coordonnées',
+  '02': 'Votre mariage',
+  '03': 'Souhaits photo',
+  '04': 'Séance engagement',
+  '05': 'Album & livraison',
+  '06': 'Budget & priorités',
+  '07': 'Pour finir',
+};
+
+const OPTIONS_LABELS = {
+  source:      'Comment m\'avez-vous connu ?',
+  ceremonie:   'Type(s) de cérémonie',
+  style:       'Style de reportage',
+  pinterest:   'Moodboard / Pinterest',
+  couple:      'Séance de couple',
+  engagement:  'Séance engagement',
+  album:       'Album photo imprimé',
+  delai:       'Délai de livraison',
+  format:      'Format de livraison',
+  budget:      'Budget photographie',
+  priorite:    'Priorité absolue',
+};
+
+// ── Génération du PDF ──
+function generatePDF() {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+
+  const W = 210, H = 297;
+  const marginL = 18, marginR = 18, contentW = W - marginL - marginR;
+  let y = 0;
+
+  // Couleurs
+  const INK       = [31, 30, 28];
+  const INK_MID   = [74, 72, 67];
+  const INK_SOFT  = [138, 134, 128];
+  const COPPER    = [160, 120, 90];
+  const COPPER_DIM= [201, 169, 140];
+  const LINEN     = [247, 244, 239];
+  const BORDER    = [221, 217, 211];
+  const WHITE     = [255, 255, 255];
+
+  function setColor(rgb, fill=false) {
+    if (fill) doc.setFillColor(...rgb);
+    else doc.setTextColor(...rgb);
+  }
+  function drawColor(rgb) { doc.setDrawColor(...rgb); }
+
+  function checkPage(needed = 10) {
+    if (y + needed > H - 16) {
+      doc.addPage();
+      y = 18;
+    }
+  }
+
+  // ── COVER PAGE ──
+  // Background
+  doc.setFillColor(...INK);
+  doc.rect(0, 0, W, H, 'F');
+
+  // Copper accents
+  doc.setFillColor(...COPPER);
+  doc.rect(0, 0, W, 2, 'F');
+
+  // Ornament lines
+  doc.setDrawColor(...COPPER_DIM);
+  doc.setLineWidth(0.3);
+  doc.setLineDashPattern([1, 2], 0);
+  doc.line(marginL, 90, W/2 - 12, 90);
+  doc.line(W/2 + 12, 90, W - marginR, 90);
+  doc.setLineDashPattern([], 0);
+
+  // Diamond ornament
+  doc.setFillColor(...COPPER_DIM);
+  const cx = W/2, cy = 90;
+  doc.triangle(cx, cy-4, cx+4, cy, cx, cy+4, 'F');
+  doc.triangle(cx, cy-4, cx-4, cy, cx, cy+4, 'F');
+
+  // Label
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(8);
+  doc.setTextColor(...COPPER_DIM);
+  doc.setCharSpace(3);
+  doc.text('PHOTOGRAPHE DE MARIAGE', W/2, 104, { align: 'center' });
+  doc.setCharSpace(0);
+
+  // Title
+  doc.setFont('times', 'bold');
+  doc.setFontSize(34);
+  doc.setTextColor(255, 255, 255);
+  doc.text('Questionnaire', W/2, 122, { align: 'center' });
+  doc.setFont('times', 'italic');
+  doc.setFontSize(28);
+  doc.setTextColor(...COPPER_DIM);
+  doc.text('de mariage', W/2, 134, { align: 'center' });
+
+  // Rule
+  doc.setDrawColor(...COPPER);
+  doc.setLineWidth(0.5);
+  doc.line(W/2 - 18, 142, W/2 + 18, 142);
+
+  // Subtitle
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(9);
+  doc.setTextColor(...[138, 134, 128]);
+  const subtitle = 'Récapitulatif de vos réponses';
+  doc.text(subtitle, W/2, 152, { align: 'center' });
+
+  // Date bas de page
+  const today = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+  doc.setFontSize(8);
+  doc.setTextColor(...[74, 72, 67]);
+  doc.text(today, W/2, H - 20, { align: 'center' });
+  doc.setDrawColor(...[50, 48, 45]);
+  doc.setLineWidth(0.3);
+  doc.line(marginL, H - 15, W - marginR, H - 15);
+
+  // ── PAGE 2+ : contenu ──
+  doc.addPage();
+  y = 20;
+
+  // Collecte
+  const textFields = {};
+  const form = document.getElementById('mainForm');
+
+  form.querySelectorAll('.field').forEach(fieldEl => {
+    const labelEl = fieldEl.querySelector(':scope > label');
+    if (!labelEl) return;
+    let labelText = Array.from(labelEl.childNodes)
+      .filter(n => n.nodeType === Node.TEXT_NODE)
+      .map(n => n.textContent.trim()).join(' ')
+      .replace(/\s+/g, ' ').replace(/[*]/g, '').trim();
+    if (!labelText) return;
+
+    const input = fieldEl.querySelector('input[type="text"], input[type="email"], input[type="tel"], input[type="date"], input[type="number"], textarea');
+    const rangeInput = fieldEl.querySelector('input[type="range"]');
+
+    if (rangeInput) {
+      textFields[labelText] = document.getElementById('dureeVal').textContent;
+    } else if (input) {
+      textFields[labelText] = input.value || null;
+    }
+  });
+
+  const optGroups = collectOptions();
+
+  // Regrouper par section
+  const sections = form.querySelectorAll('.section');
+
+  sections.forEach((section) => {
+    const numEl = section.querySelector('.section-num');
+    const titleEl = section.querySelector('.section-title');
+    if (!numEl || !titleEl) return;
+
+    const numText = numEl.textContent.trim().replace('Section ', '');
+    const sectionTitle = titleEl.textContent.trim();
+
+    // Collecter les champs de cette section
+    const sectionFields = [];
+    section.querySelectorAll('.field').forEach(fieldEl => {
+      const labelEl = fieldEl.querySelector(':scope > label');
+      if (!labelEl) return;
+      let labelText = Array.from(labelEl.childNodes)
+        .filter(n => n.nodeType === Node.TEXT_NODE)
+        .map(n => n.textContent.trim()).join(' ')
+        .replace(/\s+/g, ' ').replace(/[*]/g, '').trim();
+      if (!labelText) return;
+
+      const input = fieldEl.querySelector('input[type="text"], input[type="email"], input[type="tel"], input[type="date"], input[type="number"], textarea');
+      const rangeInput = fieldEl.querySelector('input[type="range"]');
+      const optionsEl = fieldEl.querySelector('.options');
+
+      let value = null;
+      if (rangeInput) {
+        value = document.getElementById('dureeVal').textContent;
+        sectionFields.push({ label: labelText, value, type: 'text' });
+      } else if (input) {
+        value = input.value || null;
+        sectionFields.push({ label: labelText, value, type: 'text' });
+      } else if (optionsEl) {
+        // Find the input name
+        const firstInput = optionsEl.querySelector('input');
+        const name = firstInput?.name;
+        const selected = optGroups[name] || [];
+        sectionFields.push({ label: labelText, value: selected, type: 'options', name });
+      }
+    });
+
+    // Estimer la hauteur minimale nécessaire
+    checkPage(24);
+
+    // En-tête de section
+    doc.setFillColor(...LINEN);
+    doc.roundedRect(marginL, y, contentW, 14, 1, 1, 'F');
+    doc.setDrawColor(...BORDER);
+    doc.setLineWidth(0.3);
+    doc.roundedRect(marginL, y, contentW, 14, 1, 1, 'S');
+
+    // Numéro cuivre
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(7);
+    doc.setTextColor(...COPPER);
+    doc.setCharSpace(2);
+    doc.text(`${numText}`, marginL + 5, y + 5.5);
+    doc.setCharSpace(0);
+
+    // Titre section
+    doc.setFont('times', 'bold');
+    doc.setFontSize(13);
+    doc.setTextColor(...INK);
+    doc.text(sectionTitle, marginL + 5, y + 10.5);
+
+    y += 19;
+
+    // Champs
+    sectionFields.forEach(field => {
+      checkPage(20);
+
+      // Label
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(7.5);
+      doc.setTextColor(...INK_SOFT);
+      doc.setCharSpace(1);
+      const labelUp = field.label.toUpperCase();
+      doc.text(labelUp, marginL, y);
+      doc.setCharSpace(0);
+      y += 5;
+
+      // Valeur
+      if (field.type === 'text') {
+        const val = field.value || '—';
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(10);
+        doc.setTextColor(...INK_MID);
+        const lines = doc.splitTextToSize(val, contentW - 4);
+        checkPage(lines.length * 5 + 6);
+        doc.setFillColor(...WHITE);
+        doc.setDrawColor(...BORDER);
+        doc.setLineWidth(0.3);
+        doc.roundedRect(marginL, y, contentW, lines.length * 5 + 4, 1, 1, 'FD');
+        doc.text(lines, marginL + 4, y + 4.5);
+        y += lines.length * 5 + 8;
+      } else if (field.type === 'options') {
+        const selected = field.value;
+        if (selected.length === 0) {
+          doc.setFont('helvetica', 'italic');
+          doc.setFontSize(9);
+          doc.setTextColor(...INK_SOFT);
+          doc.setFillColor(...WHITE);
+          doc.setDrawColor(...BORDER);
+          doc.setLineWidth(0.3);
+          doc.roundedRect(marginL, y, contentW, 8, 1, 1, 'FD');
+          doc.text('—', marginL + 4, y + 5.5);
+          y += 12;
+        } else {
+          selected.forEach(val => {
+            checkPage(10);
+            doc.setFillColor(...[247, 244, 239]);
+            doc.setDrawColor(...COPPER_DIM);
+            doc.setLineWidth(0.4);
+            doc.roundedRect(marginL, y, contentW, 8, 1, 1, 'FD');
+            // Check mark
+            doc.setFillColor(...COPPER);
+            doc.circle(marginL + 5, y + 4, 2, 'F');
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(9);
+            doc.setTextColor(...INK);
+            const valLines = doc.splitTextToSize(val, contentW - 14);
+            doc.text(valLines, marginL + 10, y + 5);
+            y += 10;
+          });
+          y += 2;
+        }
+      }
+    });
+
+    y += 6;
+
+    // Séparateur entre sections
+    doc.setDrawColor(...BORDER);
+    doc.setLineWidth(0.3);
+    doc.line(marginL + 20, y, W - marginR - 20, y);
+    y += 8;
+  });
+
+  // Pied de page sur chaque page
+  const totalPages = doc.getNumberOfPages();
+  for (let i = 2; i <= totalPages; i++) {
+    doc.setPage(i);
+    doc.setFillColor(...LINEN);
+    doc.rect(0, H - 12, W, 12, 'F');
+    doc.setDrawColor(...BORDER);
+    doc.setLineWidth(0.3);
+    doc.line(marginL, H - 12, W - marginR, H - 12);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(7.5);
+    doc.setTextColor(...INK_SOFT);
+    doc.text('Questionnaire Mariage – Confidentiel', marginL, H - 5);
+    doc.text(`${i - 1} / ${totalPages - 1}`, W - marginR, H - 5, { align: 'right' });
+  }
+
+  // Récupérer les prénoms pour le nom du fichier
+  const p1 = form.querySelector('input[placeholder="Ex. Sophie"]')?.value || 'Prénom1';
+  const p2 = form.querySelector('input[placeholder="Ex. Thomas"]')?.value || 'Prénom2';
+  const filename = `Questionnaire_Mariage_${p1}_${p2}.pdf`.replace(/\s+/g, '_');
+
+  doc.save(filename);
+}
+
+// ── Submit ──
+document.getElementById('mainForm').addEventListener('submit', e => {
+  e.preventDefault();
+  generatePDF();
+  document.getElementById('mainForm').style.display = 'none';
+  document.getElementById('successMsg').style.display = 'block';
+  window.scrollTo({ top: document.querySelector('.hero').offsetHeight, behavior: 'smooth' });
+});
+</script>
+</body>
+</html>
